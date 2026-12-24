@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="DualAudio Sync" Language="1033" Version="$(var.Version)"
+           Manufacturer="DualAudio Sync" UpgradeCode="B716EBD5-24A8-4978-9869-19D9EF78B314">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of DualAudio Sync is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Icon Id="DualAudioSync.ico" SourceFile="$(var.IconFile)" />
+    <Property Id="ARPPRODUCTICON" Value="DualAudioSync.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/chasssswen/DualAudioSync" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="UserPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="DualAudio Sync">
+            <Component Id="Client" Guid="6A983ED8-4A56-4A6D-8F9B-2825DB5345AC" Win64="yes">
+              <RegistryValue Root="HKCU" Key="Software\DualAudioSync\Installer" Name="Path"
+                             Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+              <File Id="DesktopExe" Source="$(var.Payload)\dual-audio-sync.exe" />
+              <File Id="CliExe" Source="$(var.Payload)\dual-audio-cli.exe" />
+              <File Id="Usage" Source="$(var.Payload)\README.txt" />
+              <File Id="License" Source="$(var.Payload)\LICENSE" />
+              <File Id="Notices" Source="$(var.Payload)\THIRD-PARTY-NOTICES.txt" />
+              <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="DualAudio Sync"
+                        Target="[#DesktopExe]" WorkingDirectory="INSTALLFOLDER" />
+              <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+              <RemoveFolder Id="RemoveEmptyPrograms" Directory="UserPrograms" On="uninstall" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Application" Title="DualAudio Sync" Level="1">
+      <ComponentRef Id="Client" />
+    </Feature>
+  </Product>
+</Wix>

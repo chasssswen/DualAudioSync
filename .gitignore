@@ -1,0 +1,14 @@
+/target/
+/dist/
+/.cargo/config.toml
+/.cargo/config
+/.idea/
+/.vscode/
+*.pdb
+*.log
+*.wixobj
+*.wixpdb
+Thumbs.db
+Desktop.ini
+.env
+.env.*
